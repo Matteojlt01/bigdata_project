@@ -1,15 +1,19 @@
 # Verification independante avec DuckDB : on repart des CSV BRUTS
 # (pas du resultat Spark) et on recalcule le % de femmes chez DC dans les annees 1980
-import time
+import os, time
 from datetime import datetime
 import duckdb
 
-RAW = "s3://CHANGE_MOI/bigdata_project/raw"   # <- mettre son bucket
+RAW = "s3://user-m-jouault-ece/bigdata_project/raw"   # <- mettre son bucket
 
 con = duckdb.connect()
 con.execute("INSTALL httpfs; LOAD httpfs;")
-con.execute("""CREATE SECRET (TYPE s3, PROVIDER credential_chain,
-               ENDPOINT getenv('AWS_S3_ENDPOINT'), URL_STYLE 'path')""")
+# identifiants S3 lus dans les variables d'environnement du pod Onyxia
+e = os.environ
+con.execute(f"""CREATE SECRET (TYPE s3,
+    KEY_ID '{e["AWS_ACCESS_KEY_ID"]}', SECRET '{e["AWS_SECRET_ACCESS_KEY"]}',
+    SESSION_TOKEN '{e.get("AWS_SESSION_TOKEN", "")}', REGION '{e.get("AWS_DEFAULT_REGION", "us-east-1")}',
+    ENDPOINT '{e["AWS_S3_ENDPOINT"]}', URL_STYLE 'path')""")
 
 print("Debut :", datetime.now())
 t0 = time.time()

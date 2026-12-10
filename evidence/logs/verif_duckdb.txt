@@ -1,0 +1,6 @@
+Debut : 2026-12-10 22:18:06.491853
+DC annees 1980 (DuckDB, depuis le brut) : [(519, 1583, 32.8)]
+duree : 0.17 s
+Meme chiffre dans la sortie Spark : [('DC', 1980, 1583, 519, 32.8)]
+Calcul complet en DuckDB : 0.26 s (a comparer a la duree Spark)
+Fin : 2026-12-10 22:18:06.968034
