@@ -41,3 +41,7 @@ pip install duckdb && python src/verif_duckdb.py
 Relance : les deux scripts peuvent être relancés tels quels, les sorties sont écrasées (`mode overwrite`).
 Si le pipeline plante, vérifier `evidence/logs/spark_run.txt`.
 Résultat attendu : DC années 1980 = 519 femmes / 1583 personnages = 32,8 % (Spark et DuckDB).
+
+## Résultats
+La part de femmes parmi les nouveaux personnages passe d'environ 10-14 % (années 1940) à 31-34 % (années 2000).
+DC : 29,1 % sur toute la période, Marvel : 24,6 %. Graphique : `resultats/pct_femmes_par_decennie.png`
