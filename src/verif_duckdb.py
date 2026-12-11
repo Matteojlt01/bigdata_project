@@ -4,7 +4,7 @@ import os, time
 from datetime import datetime
 import duckdb
 
-RAW = "s3://user-m-jouault-ece/bigdata_project/raw"   # <- mettre son bucket
+RAW = f"s3://{os.environ.get('BUCKET', 'user-m-jouault-ece')}/bigdata_project/raw"   # <- mettre son bucket
 
 con = duckdb.connect()
 con.execute("INSTALL httpfs; LOAD httpfs;")
