@@ -6,7 +6,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-SRC = sys.argv[1] if len(sys.argv) > 1 else "s3://user-m-jouault-ece/bigdata_project/processed"
+SRC = sys.argv[1] if len(sys.argv) > 1 else f"s3://{os.environ.get('BUCKET', 'user-m-jouault-ece')}/bigdata_project/processed"
 
 con = duckdb.connect()
 if SRC.startswith("s3://"):
