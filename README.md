@@ -2,7 +2,7 @@
 
 ## Auteurs
 - JOUAULT Matteo
-- NOM Prénom (binôme)
+- MBOUNTCHA LOIC JUNIOR
 
 ## Prérequis
 - Compte Onyxia (onyxia.adm.adaltas.cloud), service **Jupyter-pyspark** lancé depuis le catalogue
