@@ -45,3 +45,5 @@ Résultat attendu : DC années 1980 = 519 femmes / 1583 personnages = 32,8 % (Sp
 ## Résultats
 La part de femmes parmi les nouveaux personnages passe d'environ 10-14 % (années 1940) à 31-34 % (années 2000).
 DC : 29,1 % sur toute la période, Marvel : 24,6 %. Graphique : `resultats/pct_femmes_par_decennie.png`
+
+Note : les heures dans evidence/logs/ sont en UTC (une heure de moins que l'heure de Paris sur les captures).
